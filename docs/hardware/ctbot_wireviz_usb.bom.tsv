@@ -1,0 +1,8 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 1 x 18 AWG	0.45	m	K_GND_PI, K_PI_GUC
+2	Cable, 1 x 24 AWG	0.6	m	K_USB0, K_USB1
+3	Connector, ESP32 USB, 1 pins	1		ESP32_USB
+4	Connector, GND WAGO 5'li, 5 pins	1		GND_WAGO
+5	Connector, Powerbank 5V (22.5W), 1 pins	1		PB
+6	Connector, RPLIDAR C1 (USB adaptor), 1 pins	1		LIDAR
+7	Connector, Raspberry Pi 4, 4 pins	1		PI

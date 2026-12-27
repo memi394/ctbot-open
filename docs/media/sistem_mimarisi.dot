@@ -1,0 +1,46 @@
+digraph sistem {
+  graph [rankdir=TB, splines=spline, nodesep=0.16, ranksep=0.38, pad=0.08,
+         fontname="Liberation Serif", fontsize=9, bgcolor="white"];
+  node  [fontname="Liberation Serif", fontsize=8, shape=box, style="rounded,filled",
+         fillcolor="#FFFFFF", color="#666666", penwidth=0.8, margin="0.07,0.03"];
+  edge  [fontname="Liberation Serif", fontsize=7, color="#555555", arrowsize=0.55,
+         penwidth=0.7];
+
+  subgraph cluster_sim {
+    label="Gazebo"; fontsize=8; fontcolor="#444444";
+    style="rounded,dashed"; color="#AAAAAA";
+    gz [label="Dünya + robot\nLiDAR · motor", fillcolor="#EDEDED"];
+  }
+
+  bridge  [label="ros_gz_bridge", fillcolor="#DEEAF6"];
+  rsp     [label="robot_state_publisher", fillcolor="#DEEAF6"];
+  slam    [label="slam_toolbox", fillcolor="#E2EFDA"];
+  front   [label="frontier_explorer", fillcolor="#FCE4D6"];
+  bt      [label="bt_navigator", fillcolor="#FFF2CC"];
+  planner [label="planner_server", fillcolor="#FFF2CC"];
+  ctrl    [label="controller_server", fillcolor="#FFF2CC"];
+  behav   [label="behavior_server", fillcolor="#FFF2CC"];
+  wd      [label="safety_watchdog", fillcolor="#F8CBAD"];
+
+  gz -> bridge [label="gözlem"];
+  bridge -> gz [label="motor", constraint=false];
+
+  bridge -> slam  [label="/scan"];
+  bridge -> ctrl  [label="/odom"];
+  bridge -> wd    [label="/scan"];
+
+  rsp -> slam [style=dotted, label="/tf", constraint=false];
+
+  slam -> front   [label="/map"];
+  slam -> planner [label="/map"];
+
+  front -> bt     [style=dashed, label="NavigateToPose"];
+  bt -> planner   [style=dashed, label="ComputePath"];
+  bt -> ctrl      [style=dashed, label="FollowPath"];
+  bt -> behav     [style=dashed, label="kurtarma"];
+  planner -> ctrl [label="/plan"];
+  ctrl -> bridge  [label="/cmd_vel", constraint=false];
+  behav -> bridge [label="/cmd_vel", constraint=false];
+
+  wd -> bt [style=dotted, label="cancel_goal", constraint=false];
+}

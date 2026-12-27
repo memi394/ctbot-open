@@ -1,0 +1,25 @@
+digraph elektrik {
+  graph [rankdir=LR, splines=spline, nodesep=0.30, ranksep=0.55, pad=0.06,
+         fontname="Liberation Serif", fontsize=8, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Serif", fontsize=8,
+         fillcolor="white", color="#666666", penwidth=0.8, margin="0.08,0.04"];
+  edge  [fontname="Liberation Serif", fontsize=7, color="#555555", arrowsize=0.55, penwidth=0.8];
+
+  lipo  [label="3S LiPo · 11,1 V\n10 A sigorta · ana şalter", fillcolor="#F8CBAD"];
+  bus   [label="12 V BUS\n(4'lü Wago)", fillcolor="#DEEAF6"];
+  motor [label="BTS7960 ×2 → JGB37-520 ×2\n(+ enkoder)", fillcolor="#FFF2CC"];
+  esp   [label="ESP32-WROOM-32D (micro-ROS)\nMPU6050 (I2C: GPIO21/22)"];
+  pi    [label="Powerbank 5 V\n→ Raspberry Pi 4 (8 GB)", fillcolor="#E2EFDA"];
+  lidar [label="RPLIDAR C1\n(USB adaptör)", fillcolor="#E2EFDA"];
+
+  lipo -> bus [label="12 V"];
+  bus -> motor [label="12 V motor hattı"];
+  bus -> esp [label="pil bölücü\n33 kΩ/10 kΩ → GPIO36"];
+  esp -> motor [dir=both, label="PWM: 25/26 · 27/14\n5 V VCC (0,5 A sig.)\nenkoder: 34/35 · 32/33"];
+  pi -> esp [label="USB0 · micro-ROS"];
+  pi -> lidar [label="USB1"];
+
+  {rank=same; lipo; pi;}
+  {rank=same; bus; lidar;}
+  {rank=same; motor; esp;}
+}

@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="1800" viewBox="0 0 2500 1800">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ar-red" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#C62828"/></marker>
+<marker id="ar-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#1565C0"/></marker>
+<marker id="ar-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#2E7D32"/></marker>
+<marker id="ar-gray" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#455A64"/></marker>
+<marker id="ar-black" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#212121"/></marker>
+</defs>
+<text x="1250.0" y="30" font-family="DejaVu Sans" font-size="24" fill="#263238" text-anchor="middle" dominant-baseline="middle" font-weight="bold">CTBOT — Bağlantı Şeması (şerit düzeni)</text>
+<text x="1250.0" y="52" font-family="DejaVu Sans" font-size="11" fill="#607D8B" text-anchor="middle" dominant-baseline="middle">9 Aralık 2026 · kutular = bileşen · altıgen = Wago/BUS · etiket = net · fan ve RGB LED yok</text>
+<rect x="40" y="70" width="2420" height="250" rx="10" fill="#FBFCFD" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="40" y="70" width="9" height="250" rx="4" fill="#C62828"/>
+<text x="62" y="94" font-family="DejaVu Sans" font-size="15" fill="#C62828" text-anchor="start" dominant-baseline="middle" font-weight="bold">1 · 12 V GÜÇ</text>
+<rect x="80" y="120" width="160" height="100" rx="8" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+<path d="M 80 128 Q 80 120 88 120 H 232 Q 240 120 240 128 V 148 H 80 Z" fill="#C62828"/>
+<text x="160.0" y="135.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">3S LiPo</text>
+<text x="160.0" y="162" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">11.1 V · XT60</text>
+<rect x="270" y="120" width="130" height="100" rx="8" fill="#FFF8E1" stroke="#F9A825" stroke-width="1.5"/>
+<path d="M 270 128 Q 270 120 278 120 H 392 Q 400 120 400 128 V 148 H 270 Z" fill="#F9A825"/>
+<text x="335.0" y="135.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">10 A sigorta</text>
+<text x="335.0" y="162" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">motor hattı</text>
+<rect x="430" y="120" width="130" height="100" rx="8" fill="#FFF8E1" stroke="#F9A825" stroke-width="1.5"/>
+<path d="M 430 128 Q 430 120 438 120 H 552 Q 560 120 560 128 V 148 H 430 Z" fill="#F9A825"/>
+<text x="495.0" y="135.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Ana şalter</text>
+<text x="495.0" y="162" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">10 A</text>
+<polygon points="608,110 782,110 800,170.0 782,230 608,230 590,170.0" fill="#E0F7FA" stroke="#00838F" stroke-width="2"/>
+<text x="695.0" y="132" font-family="DejaVu Sans" font-size="12.5" fill="#00838F" text-anchor="middle" dominant-baseline="middle" font-weight="bold">12 V BUS</text>
+<text x="695.0" y="155" font-family="DejaVu Sans" font-size="10" fill="#263238" text-anchor="middle" dominant-baseline="middle">4 çıkış · Wago</text>
+<rect x="840" y="110" width="190" height="100" rx="8" fill="#FFF8E1" stroke="#F9A825" stroke-width="1.5"/>
+<path d="M 840 118 Q 840 110 848 110 H 1022 Q 1030 110 1030 118 V 138 H 840 Z" fill="#F9A825"/>
+<text x="935.0" y="125.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Pil bölücü</text>
+<text x="935.0" y="152" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">33k / 10k + 100 nF</text>
+<text x="935.0" y="169" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">12.6 V → 2.93 V</text>
+<rect x="1070" y="110" width="170" height="90" rx="8" fill="#FFEBEE" stroke="#C62828" stroke-width="1.5"/>
+<path d="M 1070 118 Q 1070 110 1078 110 H 1232 Q 1240 110 1240 118 V 138 H 1070 Z" fill="#C62828"/>
+<text x="1155.0" y="125.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">3S balance</text>
+<text x="1155.0" y="152" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">JST-XH 4 pin</text>
+<rect x="1070" y="220" width="170" height="90" rx="8" fill="#FFF8E1" stroke="#F9A825" stroke-width="1.5"/>
+<path d="M 1070 228 Q 1070 220 1078 220 H 1232 Q 1240 220 1240 228 V 248 H 1070 Z" fill="#F9A825"/>
+<text x="1155.0" y="235.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">1S–8S alarm</text>
+<text x="1155.0" y="262" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">3.3–3.4 V/hücre</text>
+<path d="M 240 170 L 270 170" fill="none" stroke="#C62828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-red)"/>
+<text x="255" y="160" font-family="DejaVu Sans" font-size="9.5" fill="#C62828" text-anchor="middle" dominant-baseline="middle" font-weight="bold">+</text>
+<path d="M 400 170 L 430 170" fill="none" stroke="#C62828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-red)"/>
+<text x="415" y="160" font-family="DejaVu Sans" font-size="9.5" fill="#C62828" text-anchor="middle" dominant-baseline="middle" font-weight="bold">10 A</text>
+<path d="M 560 170 L 590 170" fill="none" stroke="#C62828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-red)"/>
+<text x="575" y="160" font-family="DejaVu Sans" font-size="9.5" fill="#C62828" text-anchor="middle" dominant-baseline="middle" font-weight="bold">12 V</text>
+<path d="M 800 170 L 840 170" fill="none" stroke="#C62828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-red)"/>
+<text x="820" y="160" font-family="DejaVu Sans" font-size="9.5" fill="#C62828" text-anchor="middle" dominant-baseline="middle" font-weight="bold">BOL</text>
+<path d="M 1155 200 L 1155 220" fill="none" stroke="#C62828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-red)"/>
+<text x="1162" y="210" font-family="DejaVu Sans" font-size="9" fill="#C62828" text-anchor="start" dominant-baseline="middle" font-weight="bold">−/1S/2S/3S</text>
+<rect x="600" y="244" width="152.20000000000002" height="22" rx="5" fill="#FFFFFF" stroke="#C62828" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="600" y="244" width="6" height="22" rx="3" fill="#C62828"/>
+<text x="612" y="256" font-family="DejaVu Sans" font-size="9.5" fill="#C62828" text-anchor="start" dominant-baseline="middle" font-weight="bold">12 V → BTS Sol/Sağ B+</text>
+<rect x="840" y="239" width="133.60000000000002" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="840" y="239" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="852" y="251" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">ADC → ESP32 GPIO36</text>
+<rect x="120" y="239" width="96.4" height="22" rx="5" fill="#FFFFFF" stroke="#212121" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="120" y="239" width="6" height="22" rx="3" fill="#212121"/>
+<text x="132" y="251" font-family="DejaVu Sans" font-size="9.5" fill="#212121" text-anchor="start" dominant-baseline="middle" font-weight="bold">GND 1 (PIL−)</text>
+<rect x="840" y="269" width="108.8" height="22" rx="5" fill="#FFFFFF" stroke="#212121" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="840" y="269" width="6" height="22" rx="3" fill="#212121"/>
+<text x="852" y="281" font-family="DejaVu Sans" font-size="9.5" fill="#212121" text-anchor="start" dominant-baseline="middle" font-weight="bold">GND 5 (SENSÖR)</text>
+<rect x="40" y="320" width="2420" height="200" rx="10" fill="#FBFCFD" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="40" y="320" width="9" height="200" rx="4" fill="#1565C0"/>
+<text x="62" y="344" font-family="DejaVu Sans" font-size="15" fill="#1565C0" text-anchor="start" dominant-baseline="middle" font-weight="bold">2 · 5 V LOJİK</text>
+<rect x="80" y="369" width="90.2" height="22" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="80" y="369" width="6" height="22" rx="3" fill="#1565C0"/>
+<text x="92" y="381" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="start" dominant-baseline="middle" font-weight="bold">5 V ← ESP32</text>
+<rect x="270" y="350" width="150" height="90" rx="8" fill="#FFF8E1" stroke="#F9A825" stroke-width="1.5"/>
+<path d="M 270 358 Q 270 350 278 350 H 412 Q 420 350 420 358 V 378 H 270 Z" fill="#F9A825"/>
+<text x="345.0" y="365.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">0.5 A sigorta</text>
+<text x="345.0" y="392" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">BTS lojiği</text>
+<polygon points="478,345 632,345 650,395.0 632,445 478,445 460,395.0" fill="#E0F7FA" stroke="#00838F" stroke-width="2"/>
+<text x="555.0" y="367" font-family="DejaVu Sans" font-size="12.5" fill="#00838F" text-anchor="middle" dominant-baseline="middle" font-weight="bold">5 V BUS</text>
+<text x="555.0" y="390" font-family="DejaVu Sans" font-size="10" fill="#263238" text-anchor="middle" dominant-baseline="middle">3 çıkış · Wago</text>
+<path d="M 200 380 L 270 380" fill="none" stroke="#1565C0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-blue)"/>
+<text x="235" y="370" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="middle" dominant-baseline="middle" font-weight="bold">5 V</text>
+<path d="M 420 380 L 460 380" fill="none" stroke="#1565C0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-blue)"/>
+<text x="440" y="370" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="middle" dominant-baseline="middle" font-weight="bold">0.5 A</text>
+<rect x="690" y="364" width="152.20000000000002" height="22" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="690" y="364" width="6" height="22" rx="3" fill="#1565C0"/>
+<text x="702" y="376" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="start" dominant-baseline="middle" font-weight="bold">5 V → BTS Sol/Sağ VCC</text>
+<text x="270" y="470" font-family="DejaVu Sans" font-size="10.5" fill="#8D6E00" text-anchor="start" dominant-baseline="middle" font-style="italic">R_EN + L_EN + VCC modül üzerinde köprülü.</text>
+<rect x="40" y="520" width="2420" height="360" rx="10" fill="#FBFCFD" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="40" y="520" width="9" height="360" rx="4" fill="#EF6C00"/>
+<text x="62" y="544" font-family="DejaVu Sans" font-size="15" fill="#EF6C00" text-anchor="start" dominant-baseline="middle" font-weight="bold">3 · BTS7960 + MOTOR</text>
+<rect x="80" y="559" width="46.8" height="22" rx="5" fill="#FFFFFF" stroke="#C62828" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="80" y="559" width="6" height="22" rx="3" fill="#C62828"/>
+<text x="92" y="571" font-family="DejaVu Sans" font-size="9.5" fill="#C62828" text-anchor="start" dominant-baseline="middle" font-weight="bold">12 V</text>
+<rect x="190" y="559" width="40.6" height="22" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="190" y="559" width="6" height="22" rx="3" fill="#1565C0"/>
+<text x="202" y="571" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="start" dominant-baseline="middle" font-weight="bold">5 V</text>
+<rect x="300" y="559" width="65.4" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="300" y="559" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="312" y="571" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">PWM_SOL</text>
+<rect x="430" y="559" width="65.4" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="430" y="559" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="442" y="571" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">PWM_SAG</text>
+<rect x="80" y="590" width="260" height="140" rx="8" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.5"/>
+<path d="M 80 598 Q 80 590 88 590 H 332 Q 340 590 340 598 V 618 H 80 Z" fill="#EF6C00"/>
+<text x="210.0" y="605.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">BTS7960 — Sol</text>
+<text x="210.0" y="632" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">VCC · R_PWM · L_PWM</text>
+<text x="210.0" y="649" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">B+ · B− · M+ · M−</text>
+<text x="210.0" y="666" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">EN = VCC</text>
+<text x="210.0" y="683" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">B− → GND 2</text>
+<rect x="80" y="740" width="260" height="140" rx="8" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.5"/>
+<path d="M 80 748 Q 80 740 88 740 H 332 Q 340 740 340 748 V 768 H 80 Z" fill="#EF6C00"/>
+<text x="210.0" y="755.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">BTS7960 — Sağ</text>
+<text x="210.0" y="782" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">VCC · R_PWM · L_PWM</text>
+<text x="210.0" y="799" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">B+ · B− · M+ · M−</text>
+<text x="210.0" y="816" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">EN = VCC</text>
+<text x="210.0" y="833" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">B− → GND 3</text>
+<rect x="420" y="590" width="210" height="130" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="1.5"/>
+<path d="M 420 598 Q 420 590 428 590 H 622 Q 630 590 630 598 V 618 H 420 Z" fill="#455A64"/>
+<text x="525.0" y="605.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Sol motor + enkoder</text>
+<text x="525.0" y="632" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">M1 · M2</text>
+<text x="525.0" y="649" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">VCC/GND/A/B</text>
+<rect x="420" y="740" width="210" height="130" rx="8" fill="#ECEFF1" stroke="#455A64" stroke-width="1.5"/>
+<path d="M 420 748 Q 420 740 428 740 H 622 Q 630 740 630 748 V 768 H 420 Z" fill="#455A64"/>
+<text x="525.0" y="755.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Sağ motor + enkoder</text>
+<text x="525.0" y="782" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">M1 · M2</text>
+<text x="525.0" y="799" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">VCC/GND/A/B</text>
+<path d="M 340 630 L 420 630" fill="none" stroke="#455A64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-gray)"/>
+<text x="380" y="618" font-family="DejaVu Sans" font-size="9.5" fill="#455A64" text-anchor="middle" dominant-baseline="middle" font-weight="bold">M+ → M1</text>
+<path d="M 340 660 L 420 660" fill="none" stroke="#455A64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-gray)"/>
+<text x="380" y="648" font-family="DejaVu Sans" font-size="9.5" fill="#455A64" text-anchor="middle" dominant-baseline="middle" font-weight="bold">M− → M2</text>
+<path d="M 340 780 L 420 780" fill="none" stroke="#455A64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-gray)"/>
+<text x="380" y="768" font-family="DejaVu Sans" font-size="9.5" fill="#455A64" text-anchor="middle" dominant-baseline="middle" font-weight="bold">M+ → M1</text>
+<path d="M 340 810 L 420 810" fill="none" stroke="#455A64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-gray)"/>
+<text x="380" y="798" font-family="DejaVu Sans" font-size="9.5" fill="#455A64" text-anchor="middle" dominant-baseline="middle" font-weight="bold">M− → M2</text>
+<rect x="650" y="609" width="201.8" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="650" y="609" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="662" y="621" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">ENC_SOL → ESP32 3V3/GND/34/35</text>
+<rect x="650" y="759" width="201.8" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="650" y="759" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="662" y="771" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">ENC_SAG → ESP32 3V3/GND/32/33</text>
+<rect x="930" y="590" width="290" height="80" rx="8" fill="#FFF8E1" stroke="#F9A825"/>
+<text x="1075" y="615" font-family="DejaVu Sans" font-size="13" fill="#263238" text-anchor="middle" dominant-baseline="middle" font-weight="bold">1000 µF</text>
+<text x="1075" y="642" font-family="DejaVu Sans" font-size="10.5" fill="#263238" text-anchor="middle" dominant-baseline="middle">her BTS: B+ ↔ B−</text>
+<rect x="40" y="900" width="2420" height="330" rx="10" fill="#FBFCFD" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="40" y="900" width="9" height="330" rx="4" fill="#2E7D32"/>
+<text x="62" y="924" font-family="DejaVu Sans" font-size="15" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">4 · ESP32 + SENSÖRLER</text>
+<rect x="70.19999999999999" y="949" width="139.8" height="22" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="70.19999999999999" y="949" width="6" height="22" rx="3" fill="#1565C0"/>
+<text x="82.19999999999999" y="961" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="start" dominant-baseline="middle" font-weight="bold">5 V → 0.5 A sigorta</text>
+<rect x="113.6" y="979" width="96.4" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="113.6" y="979" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="125.6" y="991" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">ADC ← bölücü</text>
+<rect x="107.39999999999999" y="1009" width="102.60000000000001" height="22" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="107.39999999999999" y="1009" width="6" height="22" rx="3" fill="#1565C0"/>
+<text x="119.39999999999999" y="1021" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="start" dominant-baseline="middle" font-weight="bold">USB ← Pi USB1</text>
+<rect x="220" y="940" width="300" height="230" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+<path d="M 220 948 Q 220 940 228 940 H 512 Q 520 940 520 948 V 968 H 220 Z" fill="#2E7D32"/>
+<text x="370.0" y="955.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">ESP32-WROOM-32D</text>
+<text x="232" y="982" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="start" dominant-baseline="middle">5 V · 3V3 · GND</text>
+<text x="232" y="1003" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="start" dominant-baseline="middle">GPIO25/26 · GPIO27/14</text>
+<text x="232" y="1024" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="start" dominant-baseline="middle">GPIO34/35 · GPIO32/33</text>
+<text x="232" y="1045" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="start" dominant-baseline="middle">GPIO21/22 (I2C)</text>
+<text x="232" y="1066" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="start" dominant-baseline="middle">GPIO36 (ADC)</text>
+<text x="232" y="1087" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="start" dominant-baseline="middle">USB: Pi 5 V + micro-ROS</text>
+<rect x="700" y="1080" width="180" height="100" rx="8" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.5"/>
+<path d="M 700 1088 Q 700 1080 708 1080 H 872 Q 880 1080 880 1088 V 1108 H 700 Z" fill="#6A1B9A"/>
+<text x="790.0" y="1095.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">MPU6050</text>
+<text x="790.0" y="1122" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">3.3 V · I2C</text>
+<rect x="540" y="949" width="65.4" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="540" y="949" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="552" y="961" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">PWM_SOL</text>
+<rect x="540" y="979" width="65.4" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="540" y="979" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="552" y="991" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">PWM_SAG</text>
+<rect x="540" y="1009" width="65.4" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="540" y="1009" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="552" y="1021" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">ENC_SOL</text>
+<rect x="540" y="1039" width="65.4" height="22" rx="5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="540" y="1039" width="6" height="22" rx="3" fill="#2E7D32"/>
+<text x="552" y="1051" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="start" dominant-baseline="middle" font-weight="bold">ENC_SAG</text>
+<path d="M 520 1080 L 700 1080" fill="none" stroke="#2E7D32" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-green)"/>
+<text x="610" y="1068" font-family="DejaVu Sans" font-size="9.5" fill="#2E7D32" text-anchor="middle" dominant-baseline="middle" font-weight="bold">GPIO21/22 → SDA/SCL</text>
+<rect x="370" y="1174" width="102.60000000000001" height="22" rx="5" fill="#FFFFFF" stroke="#212121" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="370" y="1174" width="6" height="22" rx="3" fill="#212121"/>
+<text x="382" y="1186" font-family="DejaVu Sans" font-size="9.5" fill="#212121" text-anchor="start" dominant-baseline="middle" font-weight="bold">GND 4 (LOGIC)</text>
+<rect x="40" y="1250" width="2420" height="250" rx="10" fill="#FBFCFD" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="40" y="1250" width="9" height="250" rx="4" fill="#0277BD"/>
+<text x="62" y="1274" font-family="DejaVu Sans" font-size="15" fill="#0277BD" text-anchor="start" dominant-baseline="middle" font-weight="bold">5 · Pİ / USB / LIDAR</text>
+<rect x="80" y="1290" width="180" height="90" rx="8" fill="#E1F5FE" stroke="#0277BD" stroke-width="1.5"/>
+<path d="M 80 1298 Q 80 1290 88 1290 H 252 Q 260 1290 260 1298 V 1318 H 80 Z" fill="#0277BD"/>
+<text x="170.0" y="1305.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Powerbank 5 V</text>
+<text x="170.0" y="1332" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">sadece Pi</text>
+<rect x="310" y="1280" width="210" height="120" rx="8" fill="#E1F5FE" stroke="#0277BD" stroke-width="1.5"/>
+<path d="M 310 1288 Q 310 1280 318 1280 H 512 Q 520 1280 520 1288 V 1308 H 310 Z" fill="#0277BD"/>
+<text x="415.0" y="1295.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Raspberry Pi 4</text>
+<text x="415.0" y="1322" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">USB-C 5 V</text>
+<text x="415.0" y="1339" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">USB0 · USB1</text>
+<rect x="580" y="1290" width="230" height="100" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+<path d="M 580 1298 Q 580 1290 588 1290 H 802 Q 810 1290 810 1298 V 1318 H 580 Z" fill="#2E7D32"/>
+<text x="695.0" y="1305.0" font-family="DejaVu Sans" font-size="14" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle" font-weight="bold">RPLIDAR C1</text>
+<text x="695.0" y="1332" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">USB adaptör</text>
+<text x="695.0" y="1349" font-family="DejaVu Sans" font-size="11" fill="#263238" text-anchor="middle" dominant-baseline="middle">5 V · 460800 · 3.3 V UART</text>
+<path d="M 260 1335 L 310 1335" fill="none" stroke="#1565C0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-blue)"/>
+<text x="285" y="1325" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="middle" dominant-baseline="middle" font-weight="bold">USB-C</text>
+<path d="M 520 1335 L 580 1335" fill="none" stroke="#455A64" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar-gray)"/>
+<text x="550" y="1325" font-family="DejaVu Sans" font-size="9.5" fill="#455A64" text-anchor="middle" dominant-baseline="middle" font-weight="bold">USB0</text>
+<rect x="830" y="1269" width="121.2" height="22" rx="5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="830" y="1269" width="6" height="22" rx="3" fill="#1565C0"/>
+<text x="842" y="1281" font-family="DejaVu Sans" font-size="9.5" fill="#1565C0" text-anchor="start" dominant-baseline="middle" font-weight="bold">USB1 → ESP32 USB</text>
+<rect x="830" y="1299" width="102.60000000000001" height="22" rx="5" fill="#FFFFFF" stroke="#212121" stroke-width="1.4" stroke-dasharray="4,2"/>
+<rect x="830" y="1299" width="6" height="22" rx="3" fill="#212121"/>
+<text x="842" y="1311" font-family="DejaVu Sans" font-size="9.5" fill="#212121" text-anchor="start" dominant-baseline="middle" font-weight="bold">GND 4 (LOGIC)</text>
+<text x="580" y="1415" font-family="DejaVu Sans" font-size="10" fill="#546E7A" text-anchor="start" dominant-baseline="middle" font-style="italic">C1 USB adaptörü; USB-TTL gerekmez. MOTOCTL boş.</text>
+<rect x="40" y="1520" width="2420" height="220" rx="10" fill="#FBFCFD" stroke="#E0E0E0" stroke-width="1"/>
+<rect x="40" y="1520" width="9" height="220" rx="4" fill="#00838F"/>
+<text x="62" y="1544" font-family="DejaVu Sans" font-size="15" fill="#00838F" text-anchor="start" dominant-baseline="middle" font-weight="bold">6 · GND DAĞITIMI</text>
+<polygon points="138,1560 382,1560 400,1625.0 382,1690 138,1690 120,1625.0" fill="#E0F7FA" stroke="#00838F" stroke-width="2"/>
+<text x="260.0" y="1582" font-family="DejaVu Sans" font-size="12.5" fill="#00838F" text-anchor="middle" dominant-baseline="middle" font-weight="bold">GND WAGO 5&#x27;li</text>
+<text x="260.0" y="1605" font-family="DejaVu Sans" font-size="10" fill="#263238" text-anchor="middle" dominant-baseline="middle">1 Pil− · 2 Sol B− · 3 Sağ B−</text>
+<circle cx="470" cy="1568" r="3.5" fill="#00838F"/>
+<text x="482" y="1568" font-family="DejaVu Sans" font-size="10.5" fill="#263238" text-anchor="start" dominant-baseline="middle">1  PIL− ← LiPo −</text>
+<circle cx="470" cy="1600" r="3.5" fill="#00838F"/>
+<text x="482" y="1600" font-family="DejaVu Sans" font-size="10.5" fill="#263238" text-anchor="start" dominant-baseline="middle">2  SOL B− ← Sol BTS B−</text>
+<circle cx="470" cy="1632" r="3.5" fill="#00838F"/>
+<text x="482" y="1632" font-family="DejaVu Sans" font-size="10.5" fill="#263238" text-anchor="start" dominant-baseline="middle">3  SAĞ B− ← Sağ BTS B−</text>
+<circle cx="470" cy="1664" r="3.5" fill="#00838F"/>
+<text x="482" y="1664" font-family="DejaVu Sans" font-size="10.5" fill="#263238" text-anchor="start" dominant-baseline="middle">4  LOGIC ← Pi + ESP32 GND</text>
+<circle cx="470" cy="1696" r="3.5" fill="#00838F"/>
+<text x="482" y="1696" font-family="DejaVu Sans" font-size="10.5" fill="#263238" text-anchor="start" dominant-baseline="middle">5  SENSÖR ← bölücü + 100 nF</text>
+</svg>

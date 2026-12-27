@@ -1,0 +1,36 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ESP-IDF
+firmware/esp32/build/
+firmware/esp32/sdkconfig
+firmware/esp32/sdkconfig.old
+firmware/esp32/dependencies.lock
+firmware/esp32/managed_components/
+firmware/esp32/components/micro_ros_espidf_component/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.~lock*
+
+# Local maps (keep the synthetic simulation sample)
+src/ctbot/maps/*.pgm
+src/ctbot/maps/*.yaml
+!src/ctbot/maps/sample_map.pgm
+!src/ctbot/maps/sample_map.yaml
+
+# ROS bags and local runtime artifacts
+*.bag
+*.db3
+*.mcap
+*.log

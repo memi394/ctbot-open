@@ -1,0 +1,16 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 1 x 22 AWG	0.35	m	K_GND_ESP, K_GND_PD, K_PD_SAG_L, K_PD_SAG_R, K_PD_SOL_L, K_PD_SOL_R
+2	Cable, 1 x 26 AWG	0.36	m	K_ADC_IN, K_ADC_OUT, K_GND_BOLUCU, K_KOND_BOLUCU_1, K_KOND_BOLUCU_2
+3	Cable, 2 x 22 AWG	0.3	m	K_PWM_SAG, K_PWM_SOL
+4	Cable, 4 x 26 AWG	0.55	m	K_ENC_SAG, K_ENC_SOL, K_MPU
+5	Connector, 100 nF — pil bolucu, 2 pins	1		KONDANSATOR_BOLUCU
+6	Connector, 12V salterli (guc sayfasindan), 1 pins	1		12V_SALTERLI
+7	Connector, 4x10k pull-down blogu, 5 pins	1		PULLDOWN_4X
+8	Connector, BTS7960 Sag — PWM, 2 pins	1		BTS_SAG_CTRL
+9	Connector, BTS7960 Sol — PWM, 2 pins	1		BTS_SOL_CTRL
+10	Connector, ESP32-WROOM-32D, 14 pins	1		ESP32
+11	Connector, GND WAGO 5'li, 5 pins	1		GND_WAGO
+12	Connector, MPU6050, 4 pins	1		MPU
+13	Connector, Pil bolucu 33k/10k, 3 pins	1		PIL_BOLUCU
+14	Connector, Sag motor + enkoder, 6 pins	1		SAG_MOTOR
+15	Connector, Sol motor + enkoder, 6 pins	1		SOL_MOTOR

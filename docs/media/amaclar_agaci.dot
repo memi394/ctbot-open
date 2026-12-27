@@ -1,0 +1,18 @@
+digraph amaclar {
+  graph [rankdir=LR, splines=spline, nodesep=0.14, ranksep=0.45, pad=0.06,
+         fontname="Liberation Serif", fontsize=8, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Serif", fontsize=8,
+         fillcolor="white", color="#666666", penwidth=0.8, margin="0.08,0.04"];
+  edge  [color="#666666", penwidth=0.8, arrowsize=0.55];
+
+  root [label="Amaç\nBilinmeyen iç mekânda otonom\nharitalama ve hedefe navigasyon\nyapan düşük maliyetli prototip robot", fillcolor="#DEEAF6"];
+
+  a1 [label="Algılama\n• 2B LiDAR (360°)\n• Enkoder ve IMU", fillcolor="#E2EFDA"];
+  a2 [label="Haritalama ve konumlandırma\n• slam_toolbox (çevrimiçi SLAM)\n• AMCL (haritalı kullanım)\n• Tutarlı TF zinciri", fillcolor="#E2EFDA"];
+  a3 [label="Navigasyon\n• Nav2 ile global planlama\n• RPP ile yörünge takibi\n• Engelden kaçınma", fillcolor="#FFF2CC"];
+  a4 [label="Otonom keşif\n• Frontier kümeleri\n• Ulaşılabilirlik ve maliyet\n• Eve dönüş", fillcolor="#FCE4D6"];
+  a5 [label="Güvenlik\n• Sensör watchdog\n• Komut zaman aşımı\n• Hız limitleri", fillcolor="#F8CBAD"];
+  a6 [label="Düşük maliyet ve aktarım\n• Tek URDF (sim + gerçek)\n• Pi 4 + ESP32 micro-ROS\n• Modüler ROS 2 paketleri", fillcolor="#E4DFEC"];
+
+  root -> a1; root -> a2; root -> a3; root -> a4; root -> a5; root -> a6;
+}

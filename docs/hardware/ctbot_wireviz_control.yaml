@@ -1,0 +1,218 @@
+# CTBOT — Kontrol / Enkoder / IMU (basit)
+# Wago 5'li: 4=logic, 5=sensor
+# Render: wireviz docs/hardware/ctbot_wireviz_control.yaml -o docs/hardware/ctbot_wireviz_control
+
+metadata:
+  title: "CTBOT — Kontrol / Enkoder / IMU"
+  author: "CTBOT"
+  date: "2026-12-04"
+  description: "ESP32 PWM, 4x10k pull-down blogu, motor+enkoder 4'lü kablo, MPU, pil bölücü."
+
+options:
+  fontname: "DejaVu Sans"
+  bgcolor: "#FFFFFF"
+  color_mode: "SHORT"
+
+connectors:
+  ESP32:
+    type: "ESP32-WROOM-32D"
+    pins: [IO25, IO26, IO27, IO14, IO34, IO35, IO32, IO33,
+           IO21, IO22, IO36, 3V3, GND, 5V]
+    pinlabels: [GPIO25, GPIO26, GPIO27, GPIO14, GPIO34, GPIO35,
+                GPIO32, GPIO33, GPIO21, GPIO22, GPIO36, 3V3, GND, 5V]
+    notes: "5V: BTS lojik cikisi; guc sayfasinda 0.5A sigorta."
+    bgcolor: "#E8F5E9"
+    bgcolor_title: "#2E7D32"
+  BTS_SOL_CTRL:
+    type: "BTS7960 Sol — PWM"
+    pins: [R_PWM, L_PWM]
+    bgcolor: "#FFF3E0"
+    bgcolor_title: "#EF6C00"
+  BTS_SAG_CTRL:
+    type: "BTS7960 Sag — PWM"
+    pins: [R_PWM, L_PWM]
+    bgcolor: "#FFF3E0"
+    bgcolor_title: "#EF6C00"
+  PULLDOWN_4X:
+    type: "4x10k pull-down blogu"
+    pins: [1, 2, 3, 4, 5]
+    pinlabels: [SOL_R, SOL_L, SAG_R, SAG_L, GND]
+    notes: "4 direnç tek perfboard; 5. pin ortak GND. Modülde dahili pull-down varsa gerekmez."
+    bgcolor: "#FFF8E1"
+    bgcolor_title: "#F9A825"
+  SOL_MOTOR:
+    type: "Sol motor + enkoder"
+    pins: [M1, M2, VCC, GND, A, B]
+    notes: "Ayni motor: guc M1/M2 guc sayfasinda."
+    bgcolor: "#ECEFF1"
+    bgcolor_title: "#455A64"
+  SAG_MOTOR:
+    type: "Sag motor + enkoder"
+    pins: [M1, M2, VCC, GND, A, B]
+    bgcolor: "#ECEFF1"
+    bgcolor_title: "#455A64"
+  MPU:
+    type: "MPU6050"
+    pins: [VCC, GND, SDA, SCL]
+    notes: "VCC: 3.3V. AD0: GND (0x68)."
+    bgcolor: "#F3E5F5"
+    bgcolor_title: "#6A1B9A"
+  12V_SALTERLI:
+    type: "12V salterli (guc sayfasindan)"
+    pins: ["+"]
+    notes: "Ana salter sonrasi pil+."
+    bgcolor: "#FFEBEE"
+    bgcolor_title: "#C62828"
+  PIL_BOLUCU:
+    type: "Pil bolucu 33k/10k"
+    pins: [GIRIS, CIKIS, GND]
+    notes: "12.6V to ~2.93V. CIKIS: ESP32 GPIO36."
+    bgcolor: "#FFF8E1"
+    bgcolor_title: "#F9A825"
+  KONDANSATOR_BOLUCU:
+    type: "100 nF — pil bolucu"
+    pins: [1, 2]
+    bgcolor: "#FFF8E1"
+    bgcolor_title: "#F9A825"
+  GND_WAGO:
+    type: "GND WAGO 5'li"
+    pins: [1, 2, 3, 4, 5]
+    pinlabels: [PIL, SOL_B-, SAG_B-, LOGIC, SENSOR]
+    notes: "1: Pil- | 4: logic (BTS/Pi/ESP32) | 5: sensor. Ayni 5'li Wago."
+    bgcolor: "#E0F7FA"
+    bgcolor_title: "#00838F"
+
+cables:
+  K_PWM_SOL:
+    gauge: 22 AWG
+    length: 0.15 m
+    colors: [GN, YE]
+    wirelabels: [SOL_RPWM, SOL_LPWM]
+  K_PWM_SAG:
+    gauge: 22 AWG
+    length: 0.15 m
+    colors: [GN, YE]
+    wirelabels: [SAG_RPWM, SAG_LPWM]
+  K_PD_SOL_R:
+    gauge: 22 AWG
+    length: 0.05 m
+    colors: [BK]
+    wirelabels: [PD_SOL_R]
+  K_PD_SOL_L:
+    gauge: 22 AWG
+    length: 0.05 m
+    colors: [BK]
+    wirelabels: [PD_SOL_L]
+  K_PD_SAG_R:
+    gauge: 22 AWG
+    length: 0.05 m
+    colors: [BK]
+    wirelabels: [PD_SAG_R]
+  K_PD_SAG_L:
+    gauge: 22 AWG
+    length: 0.05 m
+    colors: [BK]
+    wirelabels: [PD_SAG_L]
+  K_GND_PD:
+    gauge: 22 AWG
+    length: 0.05 m
+    colors: [BK]
+    wirelabels: [GND_PD]
+  K_ENC_SOL:
+    gauge: 26 AWG
+    length: 0.20 m
+    colors: [RD, BK, GN, YE]
+    wirelabels: [3V3, GND, ENC_A, ENC_B]
+  K_ENC_SAG:
+    gauge: 26 AWG
+    length: 0.20 m
+    colors: [RD, BK, GN, YE]
+    wirelabels: [3V3, GND, ENC_A, ENC_B]
+  K_MPU:
+    gauge: 26 AWG
+    length: 0.15 m
+    colors: [RD, BK, BU, WH]
+    wirelabels: [3V3, GND, SDA, SCL]
+  K_ADC_IN:
+    gauge: 26 AWG
+    length: 0.10 m
+    colors: [RD]
+    wirelabels: [BOLUCU_IN]
+  K_ADC_OUT:
+    gauge: 26 AWG
+    length: 0.10 m
+    colors: [BU]
+    wirelabels: [BOLUCU_OUT]
+  K_GND_BOLUCU:
+    gauge: 26 AWG
+    length: 0.10 m
+    colors: [BK]
+    wirelabels: [GND_BOLUCU]
+  K_KOND_BOLUCU_1:
+    gauge: 26 AWG
+    length: 0.03 m
+    colors: [BU]
+    wirelabels: [KOND_1]
+  K_KOND_BOLUCU_2:
+    gauge: 26 AWG
+    length: 0.03 m
+    colors: [BK]
+    wirelabels: [KOND_2]
+  K_GND_ESP:
+    gauge: 22 AWG
+    length: 0.10 m
+    colors: [BK]
+    wirelabels: [GND_ESP]
+
+connections:
+  - - ESP32: [IO25, IO26]
+    - K_PWM_SOL: [1, 2]
+    - BTS_SOL_CTRL: [R_PWM, L_PWM]
+  - - ESP32: [IO27, IO14]
+    - K_PWM_SAG: [1, 2]
+    - BTS_SAG_CTRL: [R_PWM, L_PWM]
+
+  - - BTS_SOL_CTRL: R_PWM
+    - K_PD_SOL_R: 1
+    - PULLDOWN_4X: 1
+  - - BTS_SOL_CTRL: L_PWM
+    - K_PD_SOL_L: 1
+    - PULLDOWN_4X: 2
+  - - BTS_SAG_CTRL: R_PWM
+    - K_PD_SAG_R: 1
+    - PULLDOWN_4X: 3
+  - - BTS_SAG_CTRL: L_PWM
+    - K_PD_SAG_L: 1
+    - PULLDOWN_4X: 4
+  - - PULLDOWN_4X: GND
+    - K_GND_PD: 1
+    - GND_WAGO: 5
+
+  - - ESP32: [3V3, GND, IO34, IO35]
+    - K_ENC_SOL: [1, 2, 3, 4]
+    - SOL_MOTOR: [VCC, GND, A, B]
+  - - ESP32: [3V3, GND, IO32, IO33]
+    - K_ENC_SAG: [1, 2, 3, 4]
+    - SAG_MOTOR: [VCC, GND, A, B]
+  - - ESP32: [3V3, GND, IO21, IO22]
+    - K_MPU: [1, 2, 3, 4]
+    - MPU: [VCC, GND, SDA, SCL]
+
+  - - 12V_SALTERLI: "+"
+    - K_ADC_IN: 1
+    - PIL_BOLUCU: GIRIS
+  - - PIL_BOLUCU: CIKIS
+    - K_ADC_OUT: 1
+    - ESP32: IO36
+  - - PIL_BOLUCU: GND
+    - K_GND_BOLUCU: 1
+    - GND_WAGO: 5
+  - - PIL_BOLUCU: CIKIS
+    - K_KOND_BOLUCU_1: 1
+    - KONDANSATOR_BOLUCU: 1
+  - - KONDANSATOR_BOLUCU: 2
+    - K_KOND_BOLUCU_2: 1
+    - GND_WAGO: 5
+  - - ESP32: GND
+    - K_GND_ESP: 1
+    - GND_WAGO: 4

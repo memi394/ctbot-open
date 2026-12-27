@@ -1,0 +1,83 @@
+# CTBOT — Pi / USB / LiDAR (güncel)
+# C1 USB adaptörü doğrudan Pi USB0'a; USB-TTL yok.
+# Render: wireviz docs/hardware/ctbot_wireviz_usb.yaml -o docs/hardware/ctbot_wireviz_usb
+
+metadata:
+  title: "CTBOT — Pi / USB / LiDAR"
+  author: "CTBOT"
+  date: "2026-12-09"
+  description: "Pi USB-C guc; USB0 -> C1 USB adaptoru; USB1 -> ESP32. USB tek hat."
+
+options:
+  fontname: "DejaVu Sans"
+  bgcolor: "#FFFFFF"
+  color_mode: "SHORT"
+
+connectors:
+  PB:
+    type: "Powerbank 5V (22.5W)"
+    pins: [USB_C]
+    notes: "Sadece Pi USB-C'yi besler. GND USB-C kablosu icinde."
+    bgcolor: "#E3F2FD"
+    bgcolor_title: "#1565C0"
+  PI:
+    type: "Raspberry Pi 4"
+    pins: [USB_C_5V, GND, USB0, USB1]
+    notes: "USB-C 5V/3A. USB0: LiDAR, USB1: ESP32."
+    bgcolor: "#E3F2FD"
+    bgcolor_title: "#1565C0"
+  ESP32_USB:
+    type: "ESP32 USB"
+    pins: [USB]
+    notes: "Pi USB1'den beslenir + micro-ROS."
+    bgcolor: "#E8F5E9"
+    bgcolor_title: "#2E7D32"
+  LIDAR:
+    type: "RPLIDAR C1 (USB adaptor)"
+    pins: [USB]
+    notes: "5V, 460800 baud, 3.3V UART. MOTOCTL bos."
+    bgcolor: "#E8F5E9"
+    bgcolor_title: "#2E7D32"
+  GND_WAGO:
+    type: "GND WAGO 5'li"
+    pins: [1, 2, 3, 4, 5]
+    pinlabels: [PIL, SOL_B-, SAG_B-, LOGIC, SENSOR]
+    notes: "1: Pil- | 4: Pi/ESP32 GND (PB-LiPo koprusu). Ayni 5'li Wago."
+    bgcolor: "#E0F7FA"
+    bgcolor_title: "#00838F"
+
+cables:
+  K_PI_GUC:
+    gauge: 18 AWG
+    length: 0.30 m
+    colors: [RD]
+    wirelabels: [PI_5V]
+  K_GND_PI:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [BK]
+    wirelabels: [PI_GND]
+  K_USB0:
+    gauge: 24 AWG
+    length: 0.30 m
+    colors: [BK]
+    wirelabels: [USB]
+  K_USB1:
+    gauge: 24 AWG
+    length: 0.30 m
+    colors: [BK]
+    wirelabels: [USB]
+
+connections:
+  - - PB: USB_C
+    - K_PI_GUC: 1
+    - PI: USB_C_5V
+  - - PI: GND
+    - K_GND_PI: 1
+    - GND_WAGO: 4
+  - - PI: USB0
+    - K_USB0: 1
+    - LIDAR: USB
+  - - PI: USB1
+    - K_USB1: 1
+    - ESP32_USB: USB

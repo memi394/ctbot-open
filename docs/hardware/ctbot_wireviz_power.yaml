@@ -1,0 +1,275 @@
+# CTBOT — Güç / Motor (basit)
+# Wago 5'li: 1=PIL-, 2=SOL B-, 3=SAG B-, 4=logic, 5=sensor
+# 5V: ESP32 5V pini -> 0.5A sigorta -> 2 BTS (EN-VCC koprulu)
+# Render: wireviz docs/hardware/ctbot_wireviz_power.yaml -o docs/hardware/ctbot_wireviz_power
+
+metadata:
+  title: "CTBOT — Güç / Motor"
+  author: "CTBOT"
+  date: "2026-12-04"
+  description: "Pil, sigorta, salter, 2x BTS7960, motor, 1000 uF, ESP32 5V, 5'li Wago GND."
+
+options:
+  fontname: "DejaVu Sans"
+  bgcolor: "#FFFFFF"
+  color_mode: "SHORT"
+
+connectors:
+  PIL:
+    type: "3S LiPo 11.1V"
+    pins: ["+", "-"]
+    pincolors: [RD, BK]
+  PIL_BALANCE:
+    type: "3S LiPo balance (JST-XH)"
+    pins: [B0, B1, B2, B3]
+    notes: "4-pin balance."
+    bgcolor: "#FFEBEE"
+    bgcolor_title: "#C62828"
+  LIPO_ALARM:
+    type: "1S-8S low-voltage buzzer alarm"
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    pinlabels: ["-", "1S", "2S", "3S", "4S", "5S", "6S", "7S", "8S"]
+    notes: "3S: -/1S/2S/3S (ilk 4 pin). 4S-8S bos. Esik 3.3-3.4V/hucre."
+    bgcolor: "#FFF8E1"
+    bgcolor_title: "#F9A825"
+  SIGORTA:
+    type: "10A sigorta"
+    pins: [GIRIS, CIKIS]
+  SALTER:
+    type: "Ana salter 10A"
+    pins: [GIRIS, CIKIS]
+  12V_DAGITIM:
+    type: "12V DAGITIM (BUS)"
+    pins: [1, 2, 3]
+    pinlabels: [KAYNAK, SOL, SAG]
+    bgcolor: "#E0F7FA"
+    bgcolor_title: "#00838F"
+  SOL_SURUCU:
+    type: "BTS7960 — Sol"
+    pins: [VCC, GND, R_EN, L_EN, B+, B-, M+, M-]
+    notes: "R_EN, L_EN ve VCC modul uzerinde koprulu. B+/B- arasi 1000 uF."
+    bgcolor: "#FFF3E0"
+    bgcolor_title: "#EF6C00"
+  SAG_SURUCU:
+    type: "BTS7960 — Sag"
+    pins: [VCC, GND, R_EN, L_EN, B+, B-, M+, M-]
+    notes: "R_EN, L_EN ve VCC modul uzerinde koprulu."
+    bgcolor: "#FFF3E0"
+    bgcolor_title: "#EF6C00"
+  SOL_MOTOR:
+    type: "Sol motor + enkoder"
+    pins: [M1, M2, VCC, GND, A, B]
+    notes: "Guc: M1/M2. Enkoder kontrol sayfasinda."
+    bgcolor: "#ECEFF1"
+    bgcolor_title: "#455A64"
+  SAG_MOTOR:
+    type: "Sag motor + enkoder"
+    pins: [M1, M2, VCC, GND, A, B]
+    bgcolor: "#ECEFF1"
+    bgcolor_title: "#455A64"
+  KONDANSATOR_SOL:
+    type: "1000 uF — Sol"
+    pins: ["+", "-"]
+    bgcolor: "#FFF8E1"
+    bgcolor_title: "#F9A825"
+  KONDANSATOR_SAG:
+    type: "1000 uF — Sag"
+    pins: ["+", "-"]
+    bgcolor: "#FFF8E1"
+    bgcolor_title: "#F9A825"
+  5V_ESP32:
+    type: "ESP32 5V cikisi"
+    pins: [5V]
+    notes: "ESP32 5V pininden (Pi USB1 uzerinden)."
+    pincolors: [RD]
+    bgcolor: "#E3F2FD"
+    bgcolor_title: "#1565C0"
+  SIGORTA_5V:
+    type: "0.5A sigorta"
+    pins: [GIRIS, CIKIS]
+  5V_DAGITIM:
+    type: "5V DAGITIM (BUS)"
+    pins: [1, 2, 3]
+    pinlabels: [KAYNAK, SOL, SAG]
+    bgcolor: "#E0F7FA"
+    bgcolor_title: "#00838F"
+  GND_WAGO:
+    type: "GND WAGO 5'li"
+    pins: [1, 2, 3, 4, 5]
+    pinlabels: [PIL, SOL_B-, SAG_B-, LOGIC, SENSOR]
+    notes: "1: Pil- | 2: Sol B- | 3: Sag B- | 4: logic GND | 5: sensor GND"
+    bgcolor: "#E0F7FA"
+    bgcolor_title: "#00838F"
+
+cables:
+  K_PIL:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [RD]
+    wirelabels: [PIL+]
+  K_SIGORTA_SALTER:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [RD]
+    wirelabels: [SIGORTALI+]
+  K_SALTER_12V:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [RD]
+    wirelabels: [SALTERLI+]
+  K_12V_SOL:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [RD]
+    wirelabels: [12V_SOL]
+  K_12V_SAG:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [RD]
+    wirelabels: [12V_SAG]
+  K_PIL_EKSI:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [BK]
+    wirelabels: [PIL-]
+  K_SOL_BEKSI:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [BK]
+    wirelabels: [SOL_B-]
+  K_SAG_BEKSI:
+    gauge: 18 AWG
+    length: 0.15 m
+    colors: [BK]
+    wirelabels: [SAG_B-]
+  K_SOL_GND:
+    gauge: 22 AWG
+    length: 0.15 m
+    colors: [BK]
+    wirelabels: [SOL_GND]
+  K_SAG_GND:
+    gauge: 22 AWG
+    length: 0.15 m
+    colors: [BK]
+    wirelabels: [SAG_GND]
+  K_SOL_MOTOR:
+    gauge: 18 AWG
+    length: 0.25 m
+    colors: [RD, BK]
+    wirelabels: [M+_SOL, M-_SOL]
+  K_SAG_MOTOR:
+    gauge: 18 AWG
+    length: 0.25 m
+    colors: [RD, BK]
+    wirelabels: [M+_SAG, M-_SAG]
+  K_5V_ESP:
+    gauge: 22 AWG
+    length: 0.10 m
+    colors: [RD]
+    wirelabels: [ESP_5V]
+  K_5V_FUSE:
+    gauge: 22 AWG
+    length: 0.05 m
+    colors: [RD]
+    wirelabels: [5V_SIGORTALI]
+  K_5V_SOL:
+    gauge: 22 AWG
+    length: 0.20 m
+    colors: [RD]
+    wirelabels: [SOL_5V]
+  K_5V_SAG:
+    gauge: 22 AWG
+    length: 0.20 m
+    colors: [RD]
+    wirelabels: [SAG_5V]
+  K_KOND_SOL_P:
+    gauge: 18 AWG
+    length: 0.05 m
+    colors: [RD]
+    wirelabels: [KOND_SOL+]
+  K_KOND_SOL_N:
+    gauge: 18 AWG
+    length: 0.05 m
+    colors: [BK]
+    wirelabels: [KOND_SOL-]
+  K_KOND_SAG_P:
+    gauge: 18 AWG
+    length: 0.05 m
+    colors: [RD]
+    wirelabels: [KOND_SAG+]
+  K_KOND_SAG_N:
+    gauge: 18 AWG
+    length: 0.05 m
+    colors: [BK]
+    wirelabels: [KOND_SAG-]
+
+  K_BAL:
+    gauge: 26 AWG
+    length: 0.10 m
+    colors: [BK, RD, RD, RD]
+    wirelabels: [B0, B1, B2, B3]
+
+connections:
+  - - PIL_BALANCE: [B0, B1, B2, B3]
+    - K_BAL: [1, 2, 3, 4]
+    - LIPO_ALARM: [1, 2, 3, 4]
+  - - PIL: "+"
+    - K_PIL: 1
+    - SIGORTA: GIRIS
+  - - SIGORTA: CIKIS
+    - K_SIGORTA_SALTER: 1
+    - SALTER: GIRIS
+  - - SALTER: CIKIS
+    - K_SALTER_12V: 1
+    - 12V_DAGITIM: 1
+  - - 12V_DAGITIM: 2
+    - K_12V_SOL: 1
+    - SOL_SURUCU: B+
+  - - 12V_DAGITIM: 3
+    - K_12V_SAG: 1
+    - SAG_SURUCU: B+
+  - - PIL: "-"
+    - K_PIL_EKSI: 1
+    - GND_WAGO: 1
+  - - SOL_SURUCU: B-
+    - K_SOL_BEKSI: 1
+    - GND_WAGO: 2
+  - - SAG_SURUCU: B-
+    - K_SAG_BEKSI: 1
+    - GND_WAGO: 3
+  - - SOL_SURUCU: GND
+    - K_SOL_GND: 1
+    - GND_WAGO: 4
+  - - SAG_SURUCU: GND
+    - K_SAG_GND: 1
+    - GND_WAGO: 4
+  - - SOL_SURUCU: [M+, M-]
+    - K_SOL_MOTOR: [1, 2]
+    - SOL_MOTOR: [M1, M2]
+  - - SAG_SURUCU: [M+, M-]
+    - K_SAG_MOTOR: [1, 2]
+    - SAG_MOTOR: [M1, M2]
+  - - 5V_ESP32: 5V
+    - K_5V_ESP: 1
+    - SIGORTA_5V: GIRIS
+  - - SIGORTA_5V: CIKIS
+    - K_5V_FUSE: 1
+    - 5V_DAGITIM: 1
+  - - 5V_DAGITIM: 2
+    - K_5V_SOL: 1
+    - SOL_SURUCU: VCC
+  - - 5V_DAGITIM: 3
+    - K_5V_SAG: 1
+    - SAG_SURUCU: VCC
+  - - SOL_SURUCU: B+
+    - K_KOND_SOL_P: 1
+    - KONDANSATOR_SOL: "+"
+  - - KONDANSATOR_SOL: "-"
+    - K_KOND_SOL_N: 1
+    - SOL_SURUCU: B-
+  - - SAG_SURUCU: B+
+    - K_KOND_SAG_P: 1
+    - KONDANSATOR_SAG: "+"
+  - - KONDANSATOR_SAG: "-"
+    - K_KOND_SAG_N: 1
+    - SAG_SURUCU: B-

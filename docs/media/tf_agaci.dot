@@ -1,0 +1,24 @@
+digraph tf {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.30, pad=0.08,
+         fontname="Liberation Serif", fontsize=9, bgcolor="white"];
+  node  [fontname="Liberation Serif", fontsize=9, shape=ellipse, style="filled",
+         fillcolor="#F2F2F2", color="#777777", penwidth=0.8, margin="0.08,0.03"];
+  edge  [fontname="Liberation Serif", fontsize=7.5, color="#555555", arrowsize=0.65, penwidth=0.8];
+
+  map            [label="map", fillcolor="#DEEAF6"];
+  odom           [label="odom", fillcolor="#DEEAF6"];
+  base_footprint [label="base_footprint", fillcolor="#E2EFDA"];
+  base_link      [label="base_link", fillcolor="#E2EFDA"];
+  lidar          [label="lidar"];
+  caster         [label="caster"];
+  left_wheel     [label="left_wheel"];
+  right_wheel    [label="right_wheel"];
+
+  map -> odom           [label="slam_toolbox"];
+  odom -> base_footprint [label="DiffDrive eklentisi / odom_tf_broadcaster"];
+  base_footprint -> base_link [label="base_joint (sabit)"];
+  base_link -> lidar     [label="lidar_joint (sabit)"];
+  base_link -> caster    [label="caster_joint (sabit)"];
+  base_link -> left_wheel  [label="left_wheel_joint (sürekli)"];
+  base_link -> right_wheel [label="right_wheel_joint (sürekli)"];
+}

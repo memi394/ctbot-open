@@ -1,0 +1,21 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 1 x 18 AWG	1.4	m	K_12V_SAG, K_12V_SOL, K_KOND_SAG_N, K_KOND_SAG_P, K_KOND_SOL_N, K_KOND_SOL_P, K_PIL, K_PIL_EKSI, K_SAG_BEKSI, K_SALTER_12V, K_SIGORTA_SALTER, K_SOL_BEKSI
+2	Cable, 1 x 22 AWG	0.85	m	K_5V_ESP, K_5V_FUSE, K_5V_SAG, K_5V_SOL, K_SAG_GND, K_SOL_GND
+3	Cable, 2 x 18 AWG	0.5	m	K_SAG_MOTOR, K_SOL_MOTOR
+4	Cable, 4 x 26 AWG	0.1	m	K_BAL
+5	Connector, 0.5A sigorta, 2 pins	1		SIGORTA_5V
+6	Connector, 1000 uF — Sag, 2 pins	1		KONDANSATOR_SAG
+7	Connector, 1000 uF — Sol, 2 pins	1		KONDANSATOR_SOL
+8	Connector, 10A sigorta, 2 pins	1		SIGORTA
+9	Connector, 12V DAGITIM (BUS), 3 pins	1		12V_DAGITIM
+10	Connector, 1S-8S low-voltage buzzer alarm, 9 pins	1		LIPO_ALARM
+11	Connector, 3S LiPo 11.1V, 2 pins	1		PIL
+12	Connector, 3S LiPo balance (JST-XH), 4 pins	1		PIL_BALANCE
+13	Connector, 5V DAGITIM (BUS), 3 pins	1		5V_DAGITIM
+14	Connector, Ana salter 10A, 2 pins	1		SALTER
+15	Connector, BTS7960 — Sag, 8 pins	1		SAG_SURUCU
+16	Connector, BTS7960 — Sol, 8 pins	1		SOL_SURUCU
+17	Connector, ESP32 5V cikisi, 1 pins	1		5V_ESP32
+18	Connector, GND WAGO 5'li, 5 pins	1		GND_WAGO
+19	Connector, Sag motor + enkoder, 6 pins	1		SAG_MOTOR
+20	Connector, Sol motor + enkoder, 6 pins	1		SOL_MOTOR

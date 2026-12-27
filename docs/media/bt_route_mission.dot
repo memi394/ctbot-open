@@ -1,0 +1,66 @@
+digraph RouteMission {
+  graph [
+    rankdir=TB,
+    bgcolor="white",
+    pad="0.25",
+    nodesep="0.28",
+    ranksep="0.38",
+    fontname="DejaVu Sans",
+    labelloc="t",
+    label=<<B>CTBOT Rota Görevi — BehaviorTree.CPP v4</B><BR/><FONT POINT-SIZE="10">route_mission.xml · tick = 10 ms · Nav2 action sunucuları değişmez</FONT>>,
+    fontsize=20
+  ];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", penwidth=1.4, margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4b5563", arrowsize=0.7];
+
+  // ---------------- kontrol düğümleri
+  n_loop [label=<<B>RouteLoop</B><BR/><FONT POINT-SIZE="9">gidiş-dönüş · loop=0 → sonsuz</FONT>>, fillcolor="#dbeafe", color="#1f4e79"];
+  n_rec  [label=<<B>RecoveryNode</B><BR/><FONT POINT-SIZE="9">number_of_retries = 3</FONT>>, fillcolor="#ede9fe", color="#5b21b6"];
+  n_trip [label=<<B>Sequence</B><BR/><FONT POINT-SIZE="9">Trip — tek yön</FONT>>, fillcolor="#dbeafe", color="#1f4e79"];
+  n_fb   [label=<<B>Fallback</B><BR/><FONT POINT-SIZE="9">GoalOrDrive</FONT>>, fillcolor="#dbeafe", color="#1f4e79"];
+  n_drive[label=<<B>Sequence</B><BR/><FONT POINT-SIZE="9">Drive — kesintisiz sürüş</FONT>>, fillcolor="#dbeafe", color="#1f4e79"];
+  n_recseq[label=<<B>Sequence</B><BR/><FONT POINT-SIZE="9">Recovery — engel/kurtarma</FONT>>, fillcolor="#dbeafe", color="#1f4e79"];
+
+  // ---------------- eylem düğümleri
+  n_state1 [label=<<B>SetState</B><BR/><FONT POINT-SIZE="9">value="compute_route" · clear_route</FONT>>, fillcolor="#e5e7eb", color="#374151"];
+  n_croute [label=<<B>ComputeRoute</B><BR/><FONT POINT-SIZE="9">→ route_server</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_nav    [label=<<B>NavigateToStart</B><BR/><FONT POINT-SIZE="9">→ bt_navigator (yalnız ilk tur)</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_state2 [label=<<B>SetState</B><BR/><FONT POINT-SIZE="9">value="build_path"</FONT>>, fillcolor="#e5e7eb", color="#374151"];
+  n_build  [label=<<B>BuildRoutePath</B><BR/><FONT POINT-SIZE="9">→ planner_server · bacakları birleştir</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_smooth [label=<<B>SmoothPath</B><BR/><FONT POINT-SIZE="9">→ smoother_server · çarpışma kontrollü</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_state3 [label=<<B>SetState</B><BR/><FONT POINT-SIZE="9">value="follow"</FONT>>, fillcolor="#e5e7eb", color="#374151"];
+  n_follow [label=<<B>FollowRoutePath</B><BR/><FONT POINT-SIZE="9">→ controller_server · TEK FollowPath</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_wait   [label=<<B>Wait</B><BR/><FONT POINT-SIZE="9">→ behavior_server · pause</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_state4 [label=<<B>SetState</B><BR/><FONT POINT-SIZE="9">value="recovery"</FONT>>, fillcolor="#e5e7eb", color="#374151"];
+  n_clear1 [label=<<B>ClearEntireCostmap</B><BR/><FONT POINT-SIZE="9">global_costmap</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_clear2 [label=<<B>ClearEntireCostmap</B><BR/><FONT POINT-SIZE="9">local_costmap</FONT>>, fillcolor="#dcfce7", color="#166534"];
+  n_recover[label=<<B>RecoverToNextNode</B><BR/><FONT POINT-SIZE="9">sıradaki düğüme replan (3) → NavigateToPose fallback</FONT>>, fillcolor="#dcfce7", color="#166534"];
+
+  // ---------------- koşul
+  n_goal [label=<<B>GoalReached</B><BR/><FONT POINT-SIZE="9">current_start_id == goal_id ?</FONT>>, fillcolor="#fef9c3", color="#854d0e"];
+
+  // ---------------- ağaç
+  n_loop -> n_rec;
+  n_rec -> n_trip [label="ana dal (retry 0..3)"];
+  n_rec -> n_recseq [label="başarısızsa", style=dashed];
+
+  n_trip -> n_state1 -> n_croute -> n_nav -> n_fb;
+  n_fb -> n_goal [label="1) koşul önce"];
+  n_fb -> n_drive [label="2) değilse", style=dashed];
+
+  n_drive -> n_state2 -> n_build -> n_smooth -> n_state3 -> n_follow -> n_wait;
+
+  n_recseq -> n_state4 -> n_clear1 -> n_clear2 -> n_recover;
+
+  // ---------------- açıklama kutuları
+  subgraph cluster_notes {
+    label=<<FONT POINT-SIZE="9" COLOR="#6b7280">Akış notları</FONT>>;
+    fontname="DejaVu Sans";
+    color="#d1d5db";
+    style="rounded,dashed";
+    n_note1 [shape=note, fillcolor="#f9fafb", color="#9ca3af", fontsize=9,
+      label=<<FONT POINT-SIZE="9">Tek yön: ComputeRoute → NavigateToStart → BuildRoutePath → SmoothPath → tek FollowPath</FONT><BR/><FONT POINT-SIZE="9">FollowPath abort → Recovery: costmap temizle → sıradaki düğüme replan → Trip yeniden</FONT><BR/><FONT POINT-SIZE="9">Recovery hedefe ulaşırsa GoalReached true olur ve tur başarıyla kapanır</FONT>>];
+  }
+
+  { rank=same; n_goal; n_drive; }
+}
