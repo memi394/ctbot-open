@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "graph",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::3857" } },
+  "features": [
+    { "type": "Feature", "properties": { "id": 0, "frame": "map" }, "geometry": { "type": "Point", "coordinates": [ 1000.0, 1000.0 ] } },
+    { "type": "Feature", "properties": { "id": 1, "frame": "map" }, "geometry": { "type": "Point", "coordinates": [ 1001.0, 1000.0 ] } },
+    { "type": "Feature", "properties": { "id": 2, "startid": 0, "endid": 1 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 1000.0, 1000.0 ], [ 1001.0, 1000.0 ] ] ] } },
+    { "type": "Feature", "properties": { "id": 3, "startid": 1, "endid": 0 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 1001.0, 1000.0 ], [ 1000.0, 1000.0 ] ] ] } }
+  ]
+}

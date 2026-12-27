@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  CTBOT waypoint senaryosu — Nav2 action sunucuları üzerinde mission BT.
+
+  Akış:
+    LoadWaypoints (YAML) -> WaypointLoop (sıralı + toplam döngü)
+      -> her nokta: NavigateToWaypoint (Nav2 NavigateToPose)
+                    -> Dwell (opsiyonel bekleme)
+                    -> RunWaypointActions (wait/publish/service)
+      -> ReturnHome (opsiyonel)
+
+  NavigateToPose, Nav2'nin kendi BT'sini kullanır; dinamik engel kaçınma ve
+  recovery (costmap temizleme, spin, backup, wait) Nav2 tarafındadır.
+  Dış RecoveryNode, waypoint seviyesinde ek deneme yapar; WaypointLoop
+  başarısız noktayı `on_failure` politikasına göre tekrar dener/atlar/durdurur.
+-->
+<root BTCPP_format="4" main_tree_to_execute="WaypointMission">
+  <BehaviorTree ID="WaypointMission">
+    <Sequence name="Mission">
+      <LoadWaypoints file="{waypoints_file}"/>
+
+      <WaypointLoop loop="{loop}"
+                    max_retries="{max_retries}"
+                    on_failure="{on_failure}"
+                    start_index="{start_index}"
+                    goal_index="{goal_index}">
+        <RecoveryNode number_of_retries="2" name="WaypointWithRecovery">
+          <Sequence name="VisitWaypoint">
+            <SetState value="navigate"/>
+            <NavigateToWaypoint/>
+            <SetState value="dwell"/>
+            <Dwell/>
+            <SetState value="action"/>
+            <RunWaypointActions/>
+          </Sequence>
+
+          <Sequence name="Recover">
+            <SetState value="recovery"/>
+            <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/>
+            <ClearEntireCostmap service_name="local_costmap/clear_entirely_local_costmap"/>
+          </Sequence>
+        </RecoveryNode>
+      </WaypointLoop>
+
+      <ReturnHome/>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,18 @@
+# CTBOT waypoint senaryosu — mission BT'yi başlatır.
+# Noktalar YAML dosyasından okunur; start_id/goal_id indeks aralığıdır.
+
+uint16 start_id
+uint16 goal_id
+uint16 loop              # 0 = sonsuz, 1 = bir tur
+float32 pause            # dwell verilmemiş noktalar için varsayılan bekleme (s)
+bool navigate_to_start   # (eski alan; waypoint senaryosunda kullanılmaz)
+string waypoints_file    # boş = mission parametresindeki varsayılan YAML
+---
+uint16 error_code        # 0 = başarılı
+string message
+---
+uint16 current_node
+uint16 next_node
+uint16 loop_index
+string state             # navigate / dwell / action / recovery / retry / done
+float32 progress         # 0.0 - 1.0 (waypoint ilerlemesi)

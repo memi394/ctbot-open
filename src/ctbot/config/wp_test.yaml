@@ -1,0 +1,18 @@
+cat > /tmp/wp_test.yaml <<'YAML'
+frame_id: map
+return_home: false
+on_failure: abort
+max_retries: 0
+waypoints:
+  - name: "test"
+    x: 0.35
+    y: 0.0
+    dwell: 1.0
+    actions:
+      - type: wait
+        seconds: 0.5
+      - type: publish
+        topic: /led
+        message_type: bool
+        data: true
+YAML

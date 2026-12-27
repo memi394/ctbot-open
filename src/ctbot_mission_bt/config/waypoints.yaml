@@ -1,0 +1,52 @@
+# CTBOT waypoint senaryosu
+#
+# Sıralı noktalar; her noktada isteğe bağlı `dwell` (saniye) ve `actions`.
+# Yaw verilmezse bir sonraki noktaya bakar.
+#
+# Aksiyonlar:
+#   - type: wait
+#     seconds: 1.0
+#   - type: publish
+#     topic: /led
+#     message_type: bool     # bool | string | int32
+#     data: true
+#   - type: service          # altyapı hazır, henüz uygulanmadı
+#     name: /door/open
+#     service_type: trigger
+
+frame_id: map
+return_home: false        # son turdan sonra ilk noktaya dön
+on_failure: retry         # retry | skip | abort
+max_retries: 2
+
+waypoints:
+  - name: "baslangic"
+    x: 1.00
+    y: 3.00
+
+  - name: "kapi"
+    x: 2.00
+    y: 4.00
+    dwell: 2.0
+
+  - name: "koridor"
+    x: 4.00
+    y: 4.00
+
+  - name: "orta"
+    x: 5.03
+    y: 3.28
+    actions:
+      - type: publish
+        topic: /led
+        message_type: bool
+        data: true
+
+  - name: "oda"
+    x: 7.05
+    y: 3.21
+    dwell: 3.0
+
+  - name: "son"
+    x: 7.12
+    y: 0.64
