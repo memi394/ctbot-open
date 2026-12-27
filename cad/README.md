@@ -2,6 +2,17 @@
 
 This folder contains the mechanical design of the CTBOT robot.
 
+## Completed assembly preview
+
+![CTBOT completed CAD assembly](assembly_preview.png)
+
+*Isometric view of the completed assembly (chassis plates, motors, wheels,
+electronics, LiDAR and battery).*
+
+![CTBOT assembly top view](assembly_top.png)
+
+*Top view of the same assembly.*
+
 ## Contents
 
 - `assembly.step.gz` — full assembly exported as STEP, gzip-compressed

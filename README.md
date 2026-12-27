@@ -9,6 +9,8 @@ The project includes the mechanical CAD, wiring diagrams, firmware, ROS 2
 packages, simulation worlds, navigation configuration, and a step-by-step
 build guide.
 
+![CTBOT completed CAD assembly](cad/assembly_preview.png)
+
 > The documentation is in English. The control panel UI is currently in
 > Turkish (the screenshots and walkthrough explain every button).
 
