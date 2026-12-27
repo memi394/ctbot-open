@@ -17,9 +17,6 @@ This folder contains the mechanical design of the CTBOT robot.
   - `ara_plaka1.FCStd`, `ara_plaka1.dxf`, `ara_plaka1-Body.dxf` — middle plate
   - `üst_plaka.FCStd` — upper plate
   - `braketM3.FCStd`, `braketM3.stl`, `braketM3-Body.step` — M3 motor bracket
-  - `standoff_50.FCStd` — 50 mm standoff spacer
-  - `tekerlek.FCStd`, `teker2.FCStd`, `solid_teker.FCStd` — wheel-related parts
-  - `pil.FCStd` — battery holder/placement part
   - `montaj.FCStd` — FreeCAD assembly source
 
 ## Notes
